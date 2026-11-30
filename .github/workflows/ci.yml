@@ -1,0 +1,16 @@
+name: ci
+# boxd CI test (BOX-739): CI only on pull requests and in the merge queue, no push run on main.
+on:
+  pull_request:
+  merge_group:
+jobs:
+  build:
+    runs-on: [boxd, boxd/cache]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: false
+      - name: what the cache holds
+        run: |
+          echo "cache holds: $(cat ~/.cache/mq/stamp 2>/dev/null || echo nothing yet)"
+          mkdir -p ~/.cache/mq && echo "${{ github.event_name }} ${{ github.sha }}" > ~/.cache/mq/stamp
