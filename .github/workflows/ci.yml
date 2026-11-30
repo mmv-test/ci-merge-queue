@@ -14,3 +14,13 @@ jobs:
         run: |
           echo "cache holds: $(cat ~/.cache/mq/stamp 2>/dev/null || echo nothing yet)"
           mkdir -p ~/.cache/mq && echo "${{ github.event_name }} ${{ github.sha }}" > ~/.cache/mq/stamp
+  gate:
+    # A second required check: fails a merge group whose head commit says [no-merge], so the
+    # queue drops it and its build never lands.
+    runs-on: boxd
+    steps:
+      - env:
+          MSG: ${{ github.event.merge_group.head_commit.message }}
+        run: |
+          if echo "$MSG" | grep -q '\[no-merge\]'; then echo "not merging this one"; exit 1; fi
+          echo ok
