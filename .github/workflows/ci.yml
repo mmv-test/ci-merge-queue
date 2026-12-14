@@ -5,7 +5,7 @@ on:
   merge_group:
 jobs:
   build:
-    runs-on: [boxd, boxd/cache]
+    runs-on: [boxd, boxd/snapshot]
     steps:
       - uses: actions/checkout@v4
         with:
